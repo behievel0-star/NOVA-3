@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Watch CI — L'excellence au poignet</title>
+<meta name="description" content="Nova Watch CI — Montres de luxe en Côte d'Ivoire. Paiement à la livraison. Livraison partout à Abidjan et en Côte d'Ivoire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   NOVA WATCH CI — DESIGN TOKENS
+   ============================================================ */
+:root{
+  --noir:#0F0F0F;
+  --noir-pur:#000000;
+  --anthracite:#2E2E2E;
+  --anthracite-clair:#3B3B3B;
+  --anthracite-fonce:#1A1A1A;
+  --or:#D4AF37;
+  --or-clair:#F0D896;
+  --or-vif:#E8C874;
+  --or-sombre:#8F6F1F;
+  --blanc:#FFFFFF;
+  --ivoire:#F6F1E7;
+  --gris-texte:#B7B2A6;
+
+  --display: 'Cormorant Garamond', serif;
+  --body: 'Jost', sans-serif;
+  --mono: 'Space Mono', monospace;
+
+  --radius: 2px;
+  --ease: cubic-bezier(.16,.8,.24,1);
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--noir);
+  color:var(--blanc);
+  font-family:var(--body);
+  font-weight:300;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block; max-width:100%;}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit;}
+ul{list-style:none;}
+::selection{background:var(--or); color:var(--noir);}
+
+::-webkit-scrollbar{width:8px;}
+::-webkit-scrollbar-track{background:var(--noir);}
+::-webkit-scrollbar-thumb{background:var(--anthracite-clair); border-radius:4px;}
+
+.eyebrow{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--or);
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.eyebrow::before{content:''; width:28px; height:1px; background:var(--or);}
+
+h1,h2,h3,h4{font-family:var(--display); font-weight:500; letter-spacing:.01em;}
+.container{max-width:1360px; margin:0 auto; padding:0 40px;}
+@media(max-width:768px){.container{padding:0 22px;}}
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  padding:16px 34px;
+  font-family:var(--body); font-size:13px; letter-spacing:.14em; text-transform:uppercase;
+  border:1px solid transparent;
+  transition:all .4s var(--ease);
+  white-space:nowrap;
+}
+.btn-or{background:var(--or); color:var(--noir-pur);}
+.btn-or:hover{background:var(--or-clair); transform:translateY(-2px); box-shadow:0 12px 30px -8px rgba(212,175,55,.5);}
+.btn-outline{border-color:rgba(255,255,255,.3); color:var(--blanc);}
+.btn-outline:hover{border-color:var(--or); color:var(--or); transform:translateY(-2px);}
+.btn-full{width:100%;}
+.btn-sm{padding:11px 20px; font-size:11px;}
+
+.chip{
+  font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  padding:5px 12px; border:1px solid rgba(212,175,55,.4); color:var(--or-clair);
+  border-radius:20px; display:inline-block;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header.site{
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  background:rgba(15,15,15,.72);
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  border-bottom:1px solid rgba(212,175,55,.14);
+  transition:background .4s;
+}
+.nav-wrap{
+  display:flex; align-items:center; justify-content:space-between;
+  height:82px;
+}
+.logo{
+  font-family:var(--display); font-size:26px; letter-spacing:.05em; font-weight:600;
+  display:flex; flex-direction:column; line-height:1;
+}
+.logo span{font-family:var(--mono); font-size:9px; letter-spacing:.3em; color:var(--or); text-transform:uppercase; margin-top:4px; font-weight:400;}
+.logo b{color:var(--or); font-weight:500;}
+
+nav.primary{display:flex; gap:34px;}
+nav.primary a{
+  font-size:12.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--gris-texte);
+  position:relative; padding:6px 0; transition:color .3s;
+}
+nav.primary a::after{
+  content:''; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--or);
+  transition:width .35s var(--ease);
+}
+nav.primary a:hover, nav.primary a.active{color:var(--blanc);}
+nav.primary a:hover::after, nav.primary a.active::after{width:100%;}
+
+.nav-icons{display:flex; align-items:center; gap:22px;}
+.icon-btn{position:relative; width:22px; height:22px; color:var(--blanc); opacity:.88; transition:opacity .3s, transform .3s;}
+.icon-btn:hover{opacity:1; transform:translateY(-1px); color:var(--or);}
+.icon-btn svg{width:100%; height:100%;}
+.cart-badge{
+  position:absolute; top:-9px; right:-10px; background:var(--or); color:var(--noir-pur);
+  font-family:var(--mono); font-size:10px; font-weight:700; width:17px; height:17px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+}
+.burger{display:none; width:26px; height:20px; position:relative;}
+.burger span{position:absolute; left:0; right:0; height:1px; background:var(--blanc); transition:.3s;}
+.burger span:nth-child(1){top:0;} .burger span:nth-child(2){top:9px;} .burger span:nth-child(3){top:18px;}
+
+.mobile-nav{
+  position:fixed; inset:82px 0 0 0; background:var(--noir); z-index:999;
+  transform:translateX(100%); transition:transform .45s var(--ease);
+  padding:40px 30px; overflow-y:auto;
+}
+.mobile-nav.open{transform:translateX(0);}
+.mobile-nav a{display:block; font-family:var(--display); font-size:26px; padding:14px 0; border-bottom:1px solid var(--anthracite);}
+
+@media(max-width:1080px){
+  nav.primary{display:none;}
+  .burger{display:block;}
+}
+
+/* ============================================================
+   HERO — SIGNATURE WATCH DIAL
+   ============================================================ */
+.hero{
+  min-height:100vh;
+  display:flex; align-items:center;
+  padding:150px 0 90px;
+  position:relative;
+  background:
+    radial-gradient(ellipse 70% 60% at 82% 30%, rgba(212,175,55,.10), transparent 60%),
+    linear-gradient(180deg, #0F0F0F 0%, #0A0A0A 100%);
+  overflow:hidden;
+}
+.hero::before{
+  content:''; position:absolute; inset:0; opacity:.5;
+  background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 70% 60% at 60% 40%, black, transparent 75%);
+}
+.hero-grid{
+  display:grid; grid-template-columns:1.05fr .95fr; gap:60px; align-items:center;
+  position:relative; z-index:2; width:100%;
+}
+.hero-copy .eyebrow{margin-bottom:26px;}
+.hero-copy h1{
+  font-size:clamp(46px,6.4vw,88px); line-height:1.02; letter-spacing:-.01em;
+  color:var(--blanc); margin-bottom:24px;
+}
+.hero-copy h1 em{color:var(--or); font-style:italic;}
+.hero-copy p{
+  font-size:16.5px; line-height:1.75; color:var(--gris-texte); max-width:480px; margin-bottom:40px; font-weight:300;
+}
+.hero-actions{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:52px;}
+.hero-stats{display:flex; gap:44px;}
+.hero-stats div b{display:block; font-family:var(--display); font-size:30px; color:var(--or); font-weight:500;}
+.hero-stats div span{font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--gris-texte);}
+
+.hero-watch-stage{
+  position:relative; display:flex; align-items:center; justify-content:center; height:560px;
+}
+.watch-glow{
+  position:absolute; width:420px; height:420px; border-radius:50%;
+  background:radial-gradient(circle, rgba(212,175,55,.20), transparent 70%);
+  filter:blur(10px);
+  animation:pulseGlow 5s ease-in-out infinite;
+}
+@keyframes pulseGlow{0%,100%{opacity:.55; transform:scale(1);} 50%{opacity:.95; transform:scale(1.06);}}
+.hero-watch-stage svg{position:relative; z-index:2; width:min(420px,80vw); height:auto; filter:drop-shadow(0 30px 60px rgba(0,0,0,.6));}
+
+.hand{transform-origin:210px 210px;}
+.hand-hour{animation:tickHour 43200s linear infinite;}
+.hand-min{animation:tickMin 3600s linear infinite;}
+.hand-sec{animation:tickSec 60s linear infinite;}
+@keyframes tickHour{from{transform:rotate(120deg);} to{transform:rotate(480deg);}}
+@keyframes tickMin{from{transform:rotate(230deg);} to{transform:rotate(590deg);}}
+@keyframes tickSec{from{transform:rotate(0deg);} to{transform:rotate(360deg);}}
+.bezel-ring{transform-origin:210px 210px; animation:slowSpin 90s linear infinite;}
+@keyframes slowSpin{from{transform:rotate(0deg);} to{transform:rotate(360deg);}}
+
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr; text-align:center;}
+  .hero-copy p{margin-left:auto; margin-right:auto;}
+  .hero-actions{justify-content:center;}
+  .hero-stats{justify-content:center;}
+  .hero-watch-stage{height:380px; order:-1;}
+}
+
+/* ============================================================
+   SECTION SCAFFOLDING
+   ============================================================ */
+.section{padding:120px 0;}
+.section-tight{padding:90px 0;}
+.section-head{
+  display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:56px; gap:30px; flex-wrap:wrap;
+}
+.section-head h2{font-size:clamp(32px,4vw,48px); color:var(--blanc);}
+.section-head .eyebrow{margin-bottom:14px;}
+.section-head p.sub{color:var(--gris-texte); max-width:420px; font-size:14.5px; line-height:1.7;}
+.section-alt{background:var(--anthracite-fonce);}
+.link-more{
+  font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--or);
+  display:inline-flex; align-items:center; gap:8px; border-bottom:1px solid rgba(212,175,55,.4); padding-bottom:4px;
+}
+.link-more:hover{gap:12px;}
+
+/* ============================================================
+   CATEGORY CHIPS / MARQUES
+   ============================================================ */
+.brand-row{
+  display:flex; gap:14px; overflow-x:auto; padding-bottom:12px; scrollbar-width:none;
+}
+.brand-row::-webkit-scrollbar{display:none;}
+.brand-card{
+  flex:0 0 auto; min-width:168px;
+  border:1px solid var(--anthracite-clair); padding:26px 22px;
+  transition:border-color .35s, transform .35s, background .35s;
+  cursor:pointer; background:var(--noir);
+}
+.brand-card:hover{border-color:var(--or); transform:translateY(-4px); background:var(--anthracite-fonce);}
+.brand-card b{font-family:var(--display); font-size:21px; display:block; margin-bottom:6px;}
+.brand-card span{font-family:var(--mono); font-size:10px; color:var(--gris-texte); letter-spacing:.08em; text-transform:uppercase;}
+
+/* ============================================================
+   PRODUCT GRID / CARD
+   ============================================================ */
+.grid-products{
+  display:grid; grid-template-columns:repeat(4, 1fr); gap:26px;
+}
+@media(max-width:1080px){.grid-products{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.grid-products{grid-template-columns:1fr;}}
+
+.product-card{
+  background:var(--anthracite-fonce);
+  border:1px solid var(--anthracite-clair);
+  position:relative;
+  transition:transform .45s var(--ease), border-color .45s;
+  cursor:pointer;
+}
+.product-card:hover{transform:translateY(-6px); border-color:var(--or);}
+.product-media{
+  aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(circle at 50% 40%, rgba(212,175,55,.08), transparent 65%);
+  position:relative; overflow:hidden;
+}
+.product-media svg{width:62%; transition:transform .6s var(--ease);}
+.product-card:hover .product-media svg{transform:scale(1.08) rotate(2deg);}
+.badge{
+  position:absolute; top:14px; left:14px; z-index:3;
+  font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase;
+  padding:5px 10px; background:var(--or); color:var(--noir-pur);
+}
+.badge.promo{background:#C0392B; color:var(--blanc);}
+.wish-btn{
+  position:absolute; top:12px; right:12px; z-index:3; width:34px; height:34px; border-radius:50%;
+  background:rgba(15,15,15,.55); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center;
+  color:var(--blanc); transition:.3s;
+}
+.wish-btn:hover, .wish-btn.active{background:var(--or); color:var(--noir-pur);}
+.wish-btn svg{width:16px; height:16px;}
+.product-info{padding:22px 22px 24px;}
+.product-info .brand-tag{font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--or); margin-bottom:8px; display:block;}
+.product-info h3{font-size:20px; font-weight:500; margin-bottom:6px; line-height:1.25;}
+.product-info .desc-mini{font-size:12.5px; color:var(--gris-texte); margin-bottom:14px;}
+.price-row{display:flex; align-items:baseline; justify-content:space-between;}
+.price{font-family:var(--mono); font-size:16px; color:var(--blanc); font-weight:700;}
+.price-old{font-family:var(--mono); font-size:12px; color:#7d7a72; text-decoration:line-through; margin-right:8px;}
+.photo-upload-btn{
+  position:absolute; bottom:12px; right:12px; z-index:3; width:34px; height:34px; border-radius:50%;
+  background:rgba(15,15,15,.55); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center;
+  color:var(--blanc); transition:.3s; cursor:pointer;
+}
+.photo-upload-btn:hover{background:var(--or); color:var(--noir-pur);}
+.photo-upload-btn svg{width:16px; height:16px;}
+.photo-upload-btn input[type="file"]{position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; pointer-events:none;}
+.pd-thumb-upload{
+  width:74px; height:74px; border:1px dashed var(--anthracite-clair); display:flex; align-items:center; justify-content:center;
+  cursor:pointer; color:var(--or); transition:border-color .3s; position:relative;
+}
+.pd-thumb-upload:hover{border-color:var(--or);}
+.pd-thumb-upload svg{width:22px; height:22px;}
+.pd-thumb-upload input[type="file"]{position:absolute; inset:0; opacity:0; cursor:pointer;}
+.pd-thumb img, .cart-item-media img, .product-media img{width:100%; height:100%; object-fit:cover;}
+
+.add-mini{
+  width:38px; height:38px; border:1px solid var(--or); color:var(--or); display:flex; align-items:center; justify-content:center;
+  transition:.3s;
+}
+.add-mini:hover{background:var(--or); color:var(--noir-pur);}
+.add-mini svg{width:16px; height:16px;}
+
+/* ============================================================
+   POURQUOI CHOISIR
+   ============================================================ */
+.why-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:var(--anthracite-clair);}
+.why-card{background:var(--noir); padding:42px 30px;}
+.why-card .num{font-family:var(--mono); font-size:11px; color:var(--or); letter-spacing:.1em;}
+.why-card svg{width:34px; height:34px; color:var(--or); margin:18px 0 20px;}
+.why-card h4{font-size:19px; margin-bottom:10px; font-weight:500;}
+.why-card p{font-size:13px; color:var(--gris-texte); line-height:1.7;}
+@media(max-width:900px){.why-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.why-grid{grid-template-columns:1fr;}}
+
+.livraison-banner{
+  margin-top:70px; border:1px solid rgba(212,175,55,.35); padding:28px 34px;
+  display:flex; align-items:center; gap:20px; background:rgba(212,175,55,.05);
+}
+.livraison-banner svg{width:30px; height:30px; color:var(--or); flex-shrink:0;}
+.livraison-banner p{font-size:14.5px; color:var(--ivoire); font-style:italic; font-family:var(--display); font-size:19px;}
+
+/* ============================================================
+   AVIS CLIENTS
+   ============================================================ */
+.review-row{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+@media(max-width:900px){.review-row{grid-template-columns:1fr;}}
+.review-card{border:1px solid var(--anthracite-clair); padding:32px; background:var(--anthracite-fonce);}
+.stars{color:var(--or); font-size:14px; letter-spacing:3px; margin-bottom:16px;}
+.review-card p{font-size:14.5px; line-height:1.75; color:#DAD6CB; margin-bottom:22px; font-style:italic;}
+.review-who{display:flex; align-items:center; gap:12px;}
+.avatar{width:38px; height:38px; border-radius:50%; background:var(--anthracite-clair); display:flex; align-items:center; justify-content:center; font-family:var(--display); color:var(--or); font-size:15px;}
+.review-who b{font-size:13px; display:block;}
+.review-who span{font-size:11px; color:var(--gris-texte);}
+
+/* ============================================================
+   NEWSLETTER
+   ============================================================ */
+.newsletter{
+  background:linear-gradient(135deg,#1a1a1a,#0c0c0c);
+  border-top:1px solid var(--anthracite-clair); border-bottom:1px solid var(--anthracite-clair);
+  padding:80px 0; text-align:center;
+}
+.newsletter h2{font-size:clamp(28px,3.6vw,42px); margin-bottom:14px;}
+.newsletter p{color:var(--gris-texte); margin-bottom:34px; font-size:14.5px;}
+.news-form{display:flex; max-width:460px; margin:0 auto; border:1px solid var(--anthracite-clair);}
+.news-form input{flex:1; background:transparent; border:none; padding:16px 18px; color:var(--blanc); font-family:var(--body); font-size:13.5px;}
+.news-form input:focus{outline:none;}
+.news-form button{padding:0 26px; background:var(--or); color:var(--noir-pur); font-size:12px; letter-spacing:.1em; text-transform:uppercase;}
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq-item{border-bottom:1px solid var(--anthracite-clair);}
+.faq-q{
+  display:flex; align-items:center; justify-content:space-between; padding:24px 4px;
+  font-family:var(--display); font-size:19px; cursor:pointer;
+}
+.faq-q svg{width:16px; height:16px; color:var(--or); transition:transform .35s;}
+.faq-item.open .faq-q svg{transform:rotate(45deg);}
+.faq-a{max-height:0; overflow:hidden; transition:max-height .4s var(--ease);}
+.faq-a p{padding:0 4px 24px; color:var(--gris-texte); font-size:14px; line-height:1.75; max-width:640px;}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer.site{background:var(--noir-pur); border-top:1px solid var(--anthracite-clair); padding:80px 0 30px;}
+.footer-grid{display:grid; grid-template-columns:1.4fr repeat(4,1fr); gap:40px; margin-bottom:60px;}
+@media(max-width:900px){.footer-grid{grid-template-columns:repeat(2,1fr);}}
+.footer-col h5{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--or); margin-bottom:20px;}
+.footer-col a, .footer-col p{display:block; font-size:13.5px; color:var(--gris-texte); margin-bottom:12px; transition:color .25s;}
+.footer-col a:hover{color:var(--or);}
+.footer-bottom{border-top:1px solid var(--anthracite-clair); padding-top:26px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;}
+.footer-bottom span{font-size:12px; color:#6b6b6b;}
+.footer-bottom .legal a{display:inline; margin-right:18px; font-size:12px; color:#6b6b6b;}
+.footer-bottom .legal a:hover{color:var(--or);}
+
+/* ============================================================
+   PAGE HEADER (Boutique / Panier / Produit)
+   ============================================================ */
+.page-hero{
+  padding:170px 0 50px; border-bottom:1px solid var(--anthracite-clair);
+  background:linear-gradient(180deg, rgba(212,175,55,.06), transparent);
+}
+.breadcrumb{font-family:var(--mono); font-size:11px; color:var(--gris-texte); letter-spacing:.05em; margin-bottom:16px;}
+.breadcrumb a:hover{color:var(--or);}
+.page-hero h1{font-size:clamp(34px,4.6vw,56px);}
+
+/* ============================================================
+   BOUTIQUE — FILTERS + GRID
+   ============================================================ */
+.shop-layout{display:grid; grid-template-columns:260px 1fr; gap:50px; padding:70px 0 120px;}
+@media(max-width:900px){.shop-layout{grid-template-columns:1fr;}}
+.filters{position:sticky; top:110px; align-self:start;}
+.filter-group{margin-bottom:34px; border-bottom:1px solid var(--anthracite-clair); padding-bottom:26px;}
+.filter-group h4{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--or-clair); margin-bottom:18px;}
+.filter-opt{display:flex; align-items:center; gap:10px; font-size:13.5px; color:var(--gris-texte); margin-bottom:12px; cursor:pointer;}
+.filter-opt:hover{color:var(--blanc);}
+.filter-opt input{accent-color:var(--or); width:14px; height:14px;}
+.price-range{width:100%; accent-color:var(--or); margin-top:6px;}
+.shop-toolbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; flex-wrap:wrap; gap:16px;}
+.shop-toolbar select{background:var(--anthracite-fonce); border:1px solid var(--anthracite-clair); color:var(--blanc); padding:10px 14px; font-size:12.5px; font-family:var(--body);}
+.result-count{font-size:13px; color:var(--gris-texte);}
+.mobile-filter-btn{display:none; border:1px solid var(--anthracite-clair); padding:10px 18px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:20px;}
+@media(max-width:900px){
+  .filters{display:none;}
+  .filters.open{display:block; position:static;}
+  .mobile-filter-btn{display:inline-flex;}
+}
+
+/* ============================================================
+   FICHE PRODUIT
+   ============================================================ */
+.product-detail{display:grid; grid-template-columns:1fr 1fr; gap:70px; padding:70px 0 120px;}
+@media(max-width:900px){.product-detail{grid-template-columns:1fr; gap:40px;}}
+.pd-gallery{position:sticky; top:110px; align-self:start;}
+.pd-main-media{
+  background:radial-gradient(circle at 50% 35%, rgba(212,175,55,.1), var(--anthracite-fonce) 70%);
+  border:1px solid var(--anthracite-clair); aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;
+  margin-bottom:16px; overflow:hidden; position:relative;
+}
+.pd-main-media svg{width:56%; animation:floatIn .8s var(--ease);}
+.pd-main-media img{width:100%; height:100%; object-fit:cover; animation:floatIn .8s var(--ease);}
+@keyframes floatIn{from{opacity:0; transform:scale(.9) translateY(10px);} to{opacity:1; transform:scale(1) translateY(0);}}
+.pd-thumbs{display:flex; gap:12px;}
+.pd-thumb{width:74px; height:74px; border:1px solid var(--anthracite-clair); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:border-color .3s;}
+.pd-thumb.active, .pd-thumb:hover{border-color:var(--or);}
+.pd-thumb svg{width:60%;}
+
+.pd-info .brand-tag{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--or); margin-bottom:10px; display:block;}
+.pd-info h1{font-size:clamp(30px,3.6vw,42px); margin-bottom:14px; line-height:1.1;}
+.pd-ref{font-family:var(--mono); font-size:11.5px; color:var(--gris-texte); margin-bottom:22px;}
+.pd-price-row{display:flex; align-items:baseline; gap:14px; margin-bottom:26px;}
+.pd-price{font-family:var(--mono); font-size:28px; color:var(--blanc); font-weight:700;}
+.pd-desc{font-size:14.5px; line-height:1.85; color:var(--gris-texte); margin-bottom:32px; max-width:520px;}
+
+.pd-specs{display:grid; grid-template-columns:1fr 1fr; gap:14px 24px; margin-bottom:32px; border-top:1px solid var(--anthracite-clair); border-bottom:1px solid var(--anthracite-clair); padding:26px 0;}
+.pd-spec b{display:block; font-family:var(--mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--gris-texte); margin-bottom:5px;}
+.pd-spec span{font-size:14px; color:var(--blanc);}
+
+.pd-option-group{margin-bottom:26px;}
+.pd-option-group > label{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--or-clair); display:block; margin-bottom:12px;}
+.swatches{display:flex; gap:10px;}
+.swatch{width:34px; height:34px; border-radius:50%; border:2px solid transparent; cursor:pointer; position:relative; transition:.3s;}
+.swatch.active{border-color:var(--or); transform:scale(1.1);}
+.size-opts{display:flex; gap:10px; flex-wrap:wrap;}
+.size-opt{padding:9px 16px; border:1px solid var(--anthracite-clair); font-size:13px; cursor:pointer; transition:.3s;}
+.size-opt.active, .size-opt:hover{border-color:var(--or); color:var(--or);}
+
+.qty-selector{display:flex; align-items:center; border:1px solid var(--anthracite-clair); width:fit-content;}
+.qty-selector button{width:40px; height:44px; font-size:16px;}
+.qty-selector button:hover{color:var(--or);}
+.qty-selector span{width:44px; text-align:center; font-family:var(--mono);}
+.pd-actions{display:flex; gap:14px; margin:28px 0 22px; flex-wrap:wrap;}
+.pd-actions .btn{flex:1; min-width:200px;}
+.wish-line{display:flex; align-items:center; gap:10px; font-size:13px; color:var(--gris-texte); cursor:pointer; margin-bottom:30px;}
+.wish-line svg{width:18px; height:18px; color:var(--or);}
+.wish-line:hover{color:var(--blanc);}
+
+.pd-notice{
+  border:1px solid rgba(212,175,55,.35); background:rgba(212,175,55,.06); padding:18px 20px;
+  display:flex; gap:14px; align-items:flex-start; margin-bottom:10px;
+}
+.pd-notice svg{width:22px; height:22px; color:var(--or); flex-shrink:0; margin-top:2px;}
+.pd-notice p{font-size:13.5px; color:var(--ivoire); line-height:1.6;}
+.pd-notice b{color:var(--or);}
+
+.pd-accordion{margin-top:36px;}
+.pd-availability{display:flex; align-items:center; gap:8px; font-size:13px; margin-bottom:6px;}
+.dot-live{width:8px; height:8px; border-radius:50%; background:#4CAF50;}
+
+.pd-tabs{display:flex; gap:30px; border-bottom:1px solid var(--anthracite-clair); margin-top:70px;}
+.pd-tab{padding:16px 0; font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--gris-texte); border-bottom:2px solid transparent; cursor:pointer;}
+.pd-tab.active{color:var(--or); border-color:var(--or);}
+.pd-tab-panel{display:none; padding:34px 0; max-width:720px; color:var(--gris-texte); font-size:14.5px; line-height:1.85;}
+.pd-tab-panel.active{display:block;}
+
+.similar-title{margin:100px 0 40px;}
+
+/* ============================================================
+   PANIER
+   ============================================================ */
+.cart-layout{display:grid; grid-template-columns:1fr 380px; gap:60px; padding:70px 0 120px;}
+@media(max-width:900px){.cart-layout{grid-template-columns:1fr;}}
+.cart-item{
+  display:grid; grid-template-columns:100px 1fr auto; gap:22px; align-items:center;
+  padding:26px 0; border-bottom:1px solid var(--anthracite-clair);
+}
+.cart-item-media{width:100px; height:100px; background:var(--anthracite-fonce); border:1px solid var(--anthracite-clair); display:flex; align-items:center; justify-content:center;}
+.cart-item-media svg{width:64%;}
+.cart-item-info .brand-tag{font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--or); display:block; margin-bottom:5px;}
+.cart-item-info h4{font-size:17px; margin-bottom:6px;}
+.cart-item-info .meta{font-size:12px; color:var(--gris-texte); margin-bottom:10px;}
+.cart-item-info .remove{font-family:var(--mono); font-size:11px; color:#c0392b; letter-spacing:.05em; text-transform:uppercase;}
+.cart-item-right{text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:14px;}
+.cart-item-price{font-family:var(--mono); font-size:16px;}
+
+.cart-empty{padding:80px 0; text-align:center;}
+.cart-empty svg{width:64px; height:64px; color:var(--anthracite-clair); margin:0 auto 24px;}
+.cart-empty p{color:var(--gris-texte); margin-bottom:26px;}
+
+.summary-box{background:var(--anthracite-fonce); border:1px solid var(--anthracite-clair); padding:34px; align-self:start; position:sticky; top:110px;}
+.summary-box h3{font-size:20px; margin-bottom:24px;}
+.summary-row{display:flex; justify-content:space-between; font-size:14px; color:var(--gris-texte); margin-bottom:14px;}
+.summary-row.total{color:var(--blanc); font-size:18px; font-family:var(--mono); border-top:1px solid var(--anthracite-clair); padding-top:18px; margin-top:6px;}
+.summary-row.total b{color:var(--or);}
+.promo-input{display:flex; margin:22px 0; border:1px solid var(--anthracite-clair);}
+.promo-input input{flex:1; background:transparent; border:none; padding:12px 14px; color:var(--blanc); font-size:13px;}
+.promo-input button{padding:0 18px; font-size:11px; letter-spacing:.08em; text-transform:uppercase; background:var(--anthracite-clair);}
+
+/* checkout form */
+.checkout-form{margin-top:26px; display:none;}
+.checkout-form.open{display:block; animation:floatIn .5s var(--ease);}
+.form-row{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;}
+@media(max-width:500px){.form-row{grid-template-columns:1fr;}}
+.form-field{margin-bottom:14px;}
+.form-field label{font-family:var(--mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--gris-texte); display:block; margin-bottom:7px;}
+.form-field input, .form-field textarea{
+  width:100%; background:var(--noir); border:1px solid var(--anthracite-clair); color:var(--blanc);
+  padding:12px 14px; font-family:var(--body); font-size:13.5px;
+}
+.form-field input:focus, .form-field textarea:focus{outline:none; border-color:var(--or);}
+.form-field textarea{resize:vertical; min-height:70px;}
+
+.order-success{text-align:center; padding:60px 20px;}
+.order-success svg{width:70px; height:70px; color:var(--or); margin:0 auto 26px;}
+.order-success h2{font-size:30px; margin-bottom:14px;}
+.order-success p{color:var(--gris-texte); max-width:440px; margin:0 auto 10px; line-height:1.7; font-size:14.5px;}
+.status-pill{
+  display:inline-block; margin-top:20px; padding:8px 20px; border:1px solid var(--or); color:var(--or);
+  font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+}
+.order-num{font-family:var(--mono); color:var(--or); font-size:15px; margin-top:16px;}
+
+/* ============================================================
+   VIEWS / TOAST
+   ============================================================ */
+.view{display:none;}
+.view.active{display:block; animation:fadeView .5s var(--ease);}
+@keyframes fadeView{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+.toast{
+  position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(120px);
+  background:var(--blanc); color:var(--noir-pur); padding:16px 26px; font-size:13.5px;
+  display:flex; align-items:center; gap:12px; z-index:3000; transition:transform .45s var(--ease);
+  box-shadow:0 20px 50px rgba(0,0,0,.4);
+}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast svg{width:18px; height:18px; color:var(--or-sombre);}
+
+.whatsapp-float{
+  position:fixed; bottom:26px; right:26px; z-index:2500;
+  width:60px; height:60px; border-radius:50%;
+  background:#25D366; display:flex; align-items:center; justify-content:center;
+  box-shadow:0 10px 30px -6px rgba(0,0,0,.55), 0 0 0 2px rgba(212,175,55,.55);
+  transition:transform .35s var(--ease), box-shadow .35s;
+  animation:waPulse 2.6s ease-in-out infinite;
+}
+.whatsapp-float:hover{transform:translateY(-4px) scale(1.06); box-shadow:0 16px 36px -6px rgba(0,0,0,.6), 0 0 0 2px var(--or);}
+.whatsapp-float svg{width:32px; height:32px; fill:#fff;}
+@keyframes waPulse{0%,100%{box-shadow:0 10px 30px -6px rgba(0,0,0,.55), 0 0 0 2px rgba(212,175,55,.55);} 50%{box-shadow:0 10px 30px -6px rgba(0,0,0,.55), 0 0 0 6px rgba(212,175,55,.18);}}
+.whatsapp-tooltip{
+  position:absolute; right:70px; top:50%; transform:translateY(-50%);
+  background:var(--blanc); color:var(--noir-pur); font-family:var(--body); font-size:12.5px;
+  padding:9px 14px; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .3s;
+}
+.whatsapp-float:hover .whatsapp-tooltip{opacity:1;}
+@media(max-width:600px){
+  .whatsapp-float{width:54px; height:54px; bottom:18px; right:18px;}
+  .whatsapp-float svg{width:28px; height:28px;}
+  .whatsapp-tooltip{display:none;}
+}
+
+@media(prefers-reduced-motion: reduce){
+  *{animation-duration:.001s !important; transition-duration:.001s !important;}
+}
+:focus-visible{outline:2px solid var(--or); outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER
+============================================================ -->
+<header class="site">
+  <div class="container nav-wrap">
+    <a href="#" class="logo" data-nav="accueil">Nova<b>Watch</b><span>Côte d'Ivoire</span></a>
+    <nav class="primary">
+      <a href="#" data-nav="accueil" class="active">Accueil</a>
+      <a href="#" data-nav="boutique">Boutique</a>
+      <a href="#" data-nav="boutique" data-filter-genre="Homme">Homme</a>
+      <a href="#" data-nav="boutique" data-filter-genre="Femme">Femme</a>
+      <a href="#" data-soon>Marques</a>
+      <a href="#" data-soon>Nouveautés</a>
+      <a href="#" data-soon>À propos</a>
+      <a href="https://wa.me/2250585878013?text=Bonjour%20Nova%20Watch%20CI%2C%20je%20souhaite%20obtenir%20des%20informations%20sur%20une%20montre." target="_blank" rel="noopener">Contact</a>
+    </nav>
+    <div class="nav-icons">
+      <a class="icon-btn" href="#" data-soon title="Mon compte">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+      </a>
+      <a class="icon-btn" href="#" data-soon title="Favoris">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 20s-7-4.4-9.5-9C1 7.8 2.6 4.5 6 4c2.1-.3 3.8.8 6 3 2.2-2.2 3.9-3.3 6-3 3.4.5 5 3.8 3.5 7-2.5 4.6-9.5 9-9.5 9z"/></svg>
+      </a>
+      <a class="icon-btn" href="#" data-nav="panier" title="Panier">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 5h2l2.4 12.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </a>
+      <div class="burger" id="burgerBtn"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#" data-nav="accueil">Accueil</a>
+  <a href="#" data-nav="boutique">Boutique</a>
+  <a href="#" data-nav="boutique" data-filter-genre="Homme">Montres Homme</a>
+  <a href="#" data-nav="boutique" data-filter-genre="Femme">Montres Femme</a>
+  <a href="#" data-soon>Marques</a>
+  <a href="#" data-soon>Nouveautés</a>
+  <a href="#" data-soon>Promotions</a>
+  <a href="#" data-nav="panier">Panier</a>
+  <a href="#" data-soon>À propos</a>
+  <a href="https://wa.me/2250585878013?text=Bonjour%20Nova%20Watch%20CI%2C%20je%20souhaite%20obtenir%20des%20informations%20sur%20une%20montre." target="_blank" rel="noopener">Contact</a>
+</div>
+
+<!-- ============================================================
+     VIEW: ACCUEIL
+============================================================ -->
+<main>
+<section class="view active" id="view-accueil">
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">Nova Watch CI · Depuis Abidjan</div>
+        <h1>L'élégance<br><em>au poignet.</em></h1>
+        <p>Découvrez notre collection exclusive de montres de luxe pour hommes et femmes. Des modèles élégants, modernes et authentiques, livrés partout en Côte d'Ivoire.</p>
+        <div class="hero-actions">
+          <button class="btn btn-or" data-nav="boutique">Acheter maintenant</button>
+          <button class="btn btn-outline" data-nav="boutique">Voir la collection</button>
+        </div>
+        <div class="hero-stats">
+          <div><b>12+</b><span>Maisons horlogères</span></div>
+          <div><b>100%</b><span>Paiement à la livraison</span></div>
+          <div><b>2 ans</b><span>Garantie internationale</span></div>
+        </div>
+      </div>
+      <div class="hero-watch-stage">
+        <div class="watch-glow"></div>
+        <svg viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="faceGrad" cx="50%" cy="40%" r="70%">
+              <stop offset="0%" stop-color="#232323"/>
+              <stop offset="100%" stop-color="#0b0b0b"/>
+            </radialGradient>
+            <linearGradient id="bezelGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F0D896"/>
+              <stop offset="50%" stop-color="#D4AF37"/>
+              <stop offset="100%" stop-color="#8F6F1F"/>
+            </linearGradient>
+          </defs>
+          <g class="bezel-ring">
+            <circle cx="210" cy="210" r="200" fill="none" stroke="url(#bezelGrad)" stroke-width="14"/>
+            <g fill="#F0D896">
+              <circle cx="210" cy="14" r="3"/><circle cx="210" cy="406" r="3"/>
+              <circle cx="14" cy="210" r="3"/><circle cx="406" cy="210" r="3"/>
+            </g>
+          </g>
+          <circle cx="210" cy="210" r="182" fill="url(#faceGrad)" stroke="#3B3B3B" stroke-width="2"/>
+          <g stroke="#D4AF37" stroke-width="3" stroke-linecap="round">
+            <line x1="210" y1="45" x2="210" y2="65"/>
+            <line x1="210" y1="355" x2="210" y2="375"/>
+            <line x1="45" y1="210" x2="65" y2="210"/>
+            <line x1="355" y1="210" x2="375" y2="210"/>
+          </g>
+          <g stroke="#6b6b6b" stroke-width="1.5">
+            <line x1="210" y1="60" x2="210" y2="72" transform="rotate(30 210 210)"/>
+            <line x1="210" y1="60" x2="210" y2="72" transform="rotate(60 210 210)"/>
+            <line x1="210" y1="60" x2="210" y2="72" transform="rotate(120 210 210)"/>
+            <line x1="210" y1="60" x2="210" y2="72" transform="rotate(150 210 210)"/>
+            <line x1="210" y1="60" x2="210" y2="72" transform="rotate(210 210 210)"/>
+            <line x1="210" y1="60" x2="210" y2="72" transform="rotate(240 210 210)"/>
+            <line x1="210" y1="60" x2="210" y2="72" transform="rotate(300 210 210)"/>
+            <line x1="210" y1="60" x2="210" y2="72" transform="rotate(330 210 210)"/>
+          </g>
+          <text x="210" y="130" text-anchor="middle" fill="#D4AF37" font-family="Cormorant Garamond, serif" font-size="26" letter-spacing="3">NOVA</text>
+          <text x="210" y="300" text-anchor="middle" fill="#8a8a8a" font-family="Space Mono, monospace" font-size="10" letter-spacing="2">AUTOMATIC · CI</text>
+          <g class="hand hand-hour"><line x1="210" y1="210" x2="210" y2="130" stroke="#F6F1E7" stroke-width="6" stroke-linecap="round"/></g>
+          <g class="hand hand-min"><line x1="210" y1="210" x2="210" y2="90" stroke="#F6F1E7" stroke-width="4" stroke-linecap="round"/></g>
+          <g class="hand hand-sec"><line x1="210" y1="210" x2="210" y2="75" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/><circle cx="210" cy="270" r="4" fill="#D4AF37"/></g>
+          <circle cx="210" cy="210" r="7" fill="#D4AF37"/>
+          <rect x="196" y="196" width="28" height="18" rx="2" fill="url(#bezelGrad)"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Nos catégories</div>
+          <h2>Des maisons d'exception</h2>
+        </div>
+        <p class="sub">Explorez notre sélection rigoureuse des plus grandes signatures horlogères, pour homme et pour femme.</p>
+      </div>
+      <div class="brand-row" id="brandRow"></div>
+    </div>
+  </section>
+
+  <!-- MEILLEURES VENTES -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Sélection</div>
+          <h2>Meilleures ventes</h2>
+        </div>
+        <a href="#" class="link-more" data-nav="boutique">Voir toute la boutique →</a>
+      </div>
+      <div class="grid-products" id="bestSellers"></div>
+    </div>
+  </section>
+
+  <!-- NOUVEAUTES -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Fraîchement arrivées</div>
+          <h2>Nouveautés</h2>
+        </div>
+        <a href="#" class="link-more" data-nav="boutique">Découvrir →</a>
+      </div>
+      <div class="grid-products" id="newArrivals"></div>
+    </div>
+  </section>
+
+  <!-- PROMOTIONS -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Offres limitées</div>
+          <h2>Promotions</h2>
+        </div>
+        <a href="#" class="link-more" data-nav="boutique">Voir les offres →</a>
+      </div>
+      <div class="grid-products" id="promoProducts"></div>
+    </div>
+  </section>
+
+  <!-- POURQUOI NOVA WATCH -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Notre engagement</div>
+          <h2>Pourquoi choisir Nova Watch CI</h2>
+        </div>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="num">01</div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 10h18M6 15h4M3 6h18v12H3z"/></svg>
+          <h4>Paiement à la livraison</h4>
+          <p>Vous ne payez qu'une fois votre montre reçue et vérifiée. Zéro risque, zéro avance.</p>
+        </div>
+        <div class="why-card">
+          <div class="num">02</div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg>
+          <h4>Authenticité garantie</h4>
+          <p>Chaque montre est certifiée avec 2 ans de garantie internationale.</p>
+        </div>
+        <div class="why-card">
+          <div class="num">03</div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          <h4>Livraison partout en CI</h4>
+          <p>Abidjan et toutes les grandes villes, avec suivi de commande en temps réel.</p>
+        </div>
+        <div class="why-card">
+          <div class="num">04</div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <h4>Service client 7j/7</h4>
+          <p>Une équipe dédiée pour confirmer, suivre et sécuriser chacune de vos commandes.</p>
+        </div>
+      </div>
+      <div class="livraison-banner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 22s8-4.5 8-11.8A8 8 0 0 0 4 10.2C4 17.5 12 22 12 22z"/><path d="M9 12l2 2 4-4"/></svg>
+        <p>Vous payez uniquement lorsque votre commande vous est livrée.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVIS CLIENTS -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Confiance</div>
+          <h2>Ce que disent nos clients</h2>
+        </div>
+      </div>
+      <div class="review-row">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>Commande reçue en 3 jours à Cocody. J'ai pu vérifier la montre avant de payer, exactement comme promis. Très professionnel.</p>
+          <div class="review-who"><div class="avatar">K.</div><div><b>Kouassi A.</b><span>Abidjan, Cocody</span></div></div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>Le Cartier Panthère est encore plus beau en vrai. Emballage soigné, livreur courtois, aucune surprise sur le prix.</p>
+          <div class="review-who"><div class="avatar">M.</div><div><b>Mariam D.</b><span>Yamoussoukro</span></div></div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>Premier achat de montre de luxe en ligne pour moi. Le paiement à la livraison m'a totalement rassuré.</p>
+          <div class="review-who"><div class="avatar">Y.</div><div><b>Yao P.</b><span>Bouaké</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="container">
+      <h2>Restez à l'heure de nos exclusivités</h2>
+      <p>Nouveautés, éditions limitées et offres privées — directement dans votre boîte mail.</p>
+      <form class="news-form" onsubmit="event.preventDefault(); showToast('Merci ! Vous êtes inscrit à la newsletter.');this.reset();">
+        <input type="email" placeholder="Votre adresse email" required>
+        <button type="submit">S'inscrire</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div><div class="eyebrow">Questions fréquentes</div><h2>FAQ</h2></div>
+      </div>
+      <div id="faqList"></div>
+    </div>
+  </section>
+
+</section>
+
+<!-- ============================================================
+     VIEW: BOUTIQUE
+============================================================ -->
+<section class="view" id="view-boutique">
+  <div class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="#" data-nav="accueil">Accueil</a> / Boutique</div>
+      <h1>La Boutique</h1>
+    </div>
+  </div>
+  <div class="container">
+    <div class="shop-layout">
+      <button class="mobile-filter-btn" id="mobileFilterBtn">Filtrer les résultats</button>
+      <aside class="filters" id="filtersPanel">
+        <div class="filter-group">
+          <h4>Genre</h4>
+          <label class="filter-opt"><input type="checkbox" value="Homme" class="f-genre"> Homme</label>
+          <label class="filter-opt"><input type="checkbox" value="Femme" class="f-genre"> Femme</label>
+        </div>
+        <div class="filter-group">
+          <h4>Marque</h4>
+          <div id="brandFilterList"></div>
+        </div>
+        <div class="filter-group">
+          <h4>Style</h4>
+          <label class="filter-opt"><input type="checkbox" value="Sport" class="f-style"> Sport</label>
+          <label class="filter-opt"><input type="checkbox" value="Classique" class="f-style"> Classique</label>
+          <label class="filter-opt"><input type="checkbox" value="Édition limitée" class="f-style"> Édition limitée</label>
+        </div>
+        <div class="filter-group">
+          <h4>Prix maximum : <span id="priceVal">10 000 000</span> FCFA</h4>
+          <input type="range" min="500000" max="10000000" step="100000" value="10000000" class="price-range" id="priceRange">
+        </div>
+        <div class="filter-group" style="border:none;">
+          <h4>Disponibilité</h4>
+          <label class="filter-opt"><input type="checkbox" id="f-stock"> En stock uniquement</label>
+        </div>
+        <button class="btn btn-outline btn-full" id="resetFilters">Réinitialiser</button>
+      </aside>
+      <div>
+        <div class="shop-toolbar">
+          <span class="result-count" id="resultCount">— montres</span>
+          <select id="sortSelect">
+            <option value="pop">Trier par popularité</option>
+            <option value="priceAsc">Prix croissant</option>
+            <option value="priceDesc">Prix décroissant</option>
+            <option value="new">Nouveautés</option>
+          </select>
+        </div>
+        <div class="grid-products" id="shopGrid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     VIEW: FICHE PRODUIT
+============================================================ -->
+<section class="view" id="view-produit">
+  <div class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="#" data-nav="accueil">Accueil</a> / <a href="#" data-nav="boutique">Boutique</a> / <span id="pdBreadcrumb">Produit</span></div>
+      <h1 id="pdHeroName">—</h1>
+    </div>
+  </div>
+  <div class="container">
+    <div class="product-detail" id="productDetailRoot"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     VIEW: PANIER
+============================================================ -->
+<section class="view" id="view-panier">
+  <div class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="#" data-nav="accueil">Accueil</a> / Panier</div>
+      <h1>Votre panier</h1>
+    </div>
+  </div>
+  <div class="container">
+    <div id="cartRoot"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="site">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h5>Nova Watch CI</h5>
+        <p style="max-width:260px;">L'excellence au poignet. Montres de luxe authentiques, livrées partout en Côte d'Ivoire avec paiement à la livraison.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Boutique</h5>
+        <a href="#" data-nav="boutique">Toute la boutique</a>
+        <a href="#" data-nav="boutique" data-filter-genre="Homme">Montres Homme</a>
+        <a href="#" data-nav="boutique" data-filter-genre="Femme">Montres Femme</a>
+        <a href="#" data-soon>Nouveautés</a>
+        <a href="#" data-soon>Promotions</a>
+      </div>
+      <div class="footer-col">
+        <h5>Compte</h5>
+        <a href="#" data-soon>Connexion</a>
+        <a href="#" data-soon>Inscription</a>
+        <a href="#" data-soon>Suivi de commande</a>
+        <a href="#" data-nav="panier">Panier</a>
+      </div>
+      <div class="footer-col">
+        <h5>Aide</h5>
+        <a href="#" data-soon>FAQ</a>
+        <a href="https://wa.me/2250585878013?text=Bonjour%20Nova%20Watch%20CI%2C%20je%20souhaite%20obtenir%20des%20informations%20sur%20une%20montre." target="_blank" rel="noopener">Contact</a>
+        <a href="#" data-soon>Politique de livraison</a>
+        <a href="#" data-soon>Politique de retour</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a href="tel:+2250585878013">📞 +225 05 85 87 80 13</a>
+        <a href="https://wa.me/2250585878013?text=Bonjour%20Nova%20Watch%20CI%2C%20je%20souhaite%20obtenir%20des%20informations%20sur%20une%20montre." target="_blank" rel="noopener">💬 WhatsApp</a>
+        <p>📍 Zone de livraison : Partout en Côte d'Ivoire</p>
+        <p>Service client disponible 7j/7</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Nova Watch CI. Tous droits réservés.</span>
+      <div class="legal">
+        <a href="#" data-soon>Confidentialité</a>
+        <a href="#" data-soon>Conditions générales</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/2250585878013?text=Bonjour%20Nova%20Watch%20CI%2C%20je%20souhaite%20obtenir%20des%20informations%20sur%20une%20montre." target="_blank" rel="noopener" aria-label="Contacter Nova Watch CI sur WhatsApp">
+  <span class="whatsapp-tooltip">Écrivez-nous sur WhatsApp</span>
+  <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.5 3.63 1.44 5.19L2 22l5.04-1.55a9.87 9.87 0 0 0 4.99 1.35h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.05 2Zm0 1.8c2.15 0 4.16.84 5.68 2.36a8.02 8.02 0 0 1 2.36 5.71c0 4.45-3.62 8.07-8.07 8.07a8.1 8.1 0 0 1-4.11-1.12l-.29-.17-3 .92.93-2.92-.19-.3a8 8 0 0 1-1.23-4.3c0-4.46 3.62-8.07 8.07-8.07Zm-4.42 4.6c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.4 1.02 2.57.12.16 1.73 2.7 4.28 3.72 2.12.85 2.55.68 3.01.64.46-.04 1.48-.6 1.68-1.19.21-.58.21-1.08.15-1.19-.06-.11-.23-.17-.48-.29-.25-.13-1.48-.73-1.71-.81-.23-.08-.4-.13-.56.13-.17.25-.65.81-.79.98-.15.17-.29.19-.54.06-.25-.12-1.04-.38-1.99-1.22a7.46 7.46 0 0 1-1.37-1.7c-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.36-.78-1.86-.2-.48-.41-.42-.56-.42Z"/></svg>
+</a>
+
+<div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span id="toastMsg"></span></div>
+
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+const BRANDS = ["Rolex","Omega","Cartier","Hublot","Patek Philippe","Richard Mille","Audemars Piguet"];
+const BEZELS = ["#0F0F0F","#1e3a5f","#2d4a2d","#4a2d2d","#3d3d3d","#2d2d4a","#4a3d1a"];
+
+function watchSVG(bezel, dialText, seed){
+  const idx = seed % BEZELS.length;
+  const bez = bezel || BEZELS[idx];
+  return `<svg viewBox="0 0 200 200">
+    <defs>
+      <linearGradient id="bg${seed}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F0D896"/><stop offset="100%" stop-color="#8F6F1F"/>
+      </linearGradient>
+    </defs>
+    <circle cx="100" cy="100" r="94" fill="none" stroke="url(#bg${seed})" stroke-width="7"/>
+    <circle cx="100" cy="100" r="80" fill="${bez}" stroke="#3B3B3B" stroke-width="1.5"/>
+    <g stroke="#D4AF37" stroke-width="2" stroke-linecap="round">
+      <line x1="100" y1="28" x2="100" y2="38"/><line x1="100" y1="162" x2="100" y2="172"/>
+      <line x1="28" y1="100" x2="38" y2="100"/><line x1="162" y1="100" x2="172" y2="100"/>
+    </g>
+    <text x="100" y="90" text-anchor="middle" fill="#D4AF37" font-family="Cormorant Garamond, serif" font-size="15" letter-spacing="2">${dialText}</text>
+    <text x="100" y="118" text-anchor="middle" fill="#9a9a9a" font-family="Space Mono, monospace" font-size="6" letter-spacing="1.5">AUTOMATIC</text>
+    <line x1="100" y1="100" x2="100" y2="58" stroke="#F6F1E7" stroke-width="3" stroke-linecap="round"/>
+    <line x1="100" y1="100" x2="128" y2="100" stroke="#F6F1E7" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="100" cy="100" r="4" fill="#D4AF37"/>
+  </svg>`;
+}
+
+const PRODUCTS = [
+  {id:1, brand:"Rolex", name:"Submariner Date", genre:"Homme", style:"Sport", price:2850000, oldPrice:null, ref:"RLX-SUB-116610", couleur:"Noir", taille:"40mm", mouvement:"Automatique", matiere:"Acier Oystersteel", garantie:"2 ans internationale", stock:true, promo:false, isNew:false, best:true, desc:"Une icône de la plongée, imperméable à 300m, avec lunette céramique unidirectionnelle et bracelet Oyster massif."},
+  {id:2, brand:"Omega", name:"Seamaster Diver 300M", genre:"Homme", style:"Sport", price:2100000, oldPrice:2450000, ref:"OMG-SEA-300M", couleur:"Bleu", taille:"42mm", mouvement:"Automatique Co-Axial", matiere:"Acier inoxydable", garantie:"2 ans internationale", stock:true, promo:true, isNew:false, best:true, desc:"Le compagnon des profondeurs, avec cadran vagué bleu et lunette céramique, certifié chronomètre."},
+  {id:3, brand:"Cartier", name:"Panthère de Cartier", genre:"Femme", style:"Classique", price:3400000, oldPrice:null, ref:"CTR-PAN-925", couleur:"Or rose", taille:"27mm", mouvement:"Quartz", matiere:"Or rose 18 carats", garantie:"2 ans internationale", stock:true, promo:false, isNew:true, best:true, desc:"Silhouette féline emblématique, bracelet articulé en or rose, une pièce d'exception intemporelle."},
+  {id:4, brand:"Hublot", name:"Big Bang Unico", genre:"Homme", style:"Édition limitée", price:4750000, oldPrice:null, ref:"HBL-BB-UNI", couleur:"Noir", taille:"45mm", mouvement:"Chronographe automatique", matiere:"Céramique noire", garantie:"2 ans internationale", stock:false, promo:false, isNew:true, best:false, desc:"Fusion audacieuse entre tradition horlogère et matériaux innovants, chronographe à roue à colonnes visible."},
+  {id:5, brand:"Patek Philippe", name:"Calatrava", genre:"Homme", style:"Classique", price:6200000, oldPrice:null, ref:"PP-CALA-5196", couleur:"Blanc", taille:"37mm", mouvement:"Mécanique manuel", matiere:"Or blanc 18 carats", garantie:"2 ans internationale", stock:true, promo:false, isNew:false, best:false, desc:"L'essence même de l'élégance horlogère suisse, cadran épuré et boîtier rond intemporel."},
+  {id:6, brand:"Richard Mille", name:"RM 07-01", genre:"Femme", style:"Sport", price:8900000, oldPrice:null, ref:"RM-0701-TPT", couleur:"Blanc", taille:"31mm", mouvement:"Automatique squelette", matiere:"Titane & TPT carbone", garantie:"2 ans internationale", stock:true, promo:false, isNew:true, best:false, desc:"Architecture squelette futuriste, ultra-légère, pensée pour une femme moderne et audacieuse."},
+  {id:7, brand:"Audemars Piguet", name:"Royal Oak", genre:"Homme", style:"Sport", price:5500000, oldPrice:6100000, ref:"AP-RO-15500", couleur:"Bleu", taille:"41mm", mouvement:"Automatique", matiere:"Acier inoxydable", garantie:"2 ans internationale", stock:true, promo:true, isNew:false, best:true, desc:"Lunette octogonale iconique et cadran Grande Tapisserie, le symbole du luxe sportif depuis 1972."},
+  {id:8, brand:"Cartier", name:"Tank Louis Cartier", genre:"Femme", style:"Classique", price:2950000, oldPrice:null, ref:"CTR-TANK-LC", couleur:"Or jaune", taille:"29mm", mouvement:"Quartz", matiere:"Or jaune 18 carats", garantie:"2 ans internationale", stock:true, promo:false, isNew:false, best:false, desc:"Ligne architecturale pure inspirée des chars d'assaut, un classique parisien depuis 1922."},
+  {id:9, brand:"Omega", name:"Constellation", genre:"Femme", style:"Classique", price:1850000, oldPrice:null, ref:"OMG-CONST-27", couleur:"Champagne", taille:"27mm", mouvement:"Quartz", matiere:"Acier & or jaune", garantie:"2 ans internationale", stock:true, promo:false, isNew:false, best:false, desc:"Griffes emblématiques et cadran nacré, l'alliance parfaite entre précision et raffinement."},
+  {id:10, brand:"Rolex", name:"Datejust 41", genre:"Homme", style:"Classique", price:3100000, oldPrice:null, ref:"RLX-DJ-41", couleur:"Gris", taille:"41mm", mouvement:"Automatique", matiere:"Acier & or blanc", garantie:"2 ans internationale", stock:true, promo:false, isNew:true, best:false, desc:"La montre de référence par excellence, cadran gris ardoise et lunette cannelée en or blanc."},
+  {id:11, brand:"Hublot", name:"Classic Fusion", genre:"Homme", style:"Classique", price:3550000, oldPrice:null, ref:"HBL-CF-45", genre2:"", couleur:"Noir", taille:"45mm", mouvement:"Automatique", matiere:"Titane", garantie:"2 ans internationale", stock:true, promo:false, isNew:false, best:false, desc:"L'art de la fusion entre matériaux nobles, un design épuré aux lignes contemporaines."},
+  {id:12, brand:"Richard Mille", name:"RM 011", genre:"Homme", style:"Édition limitée", price:9800000, oldPrice:null, ref:"RM-011-FM", couleur:"Rouge", taille:"50mm", mouvement:"Chronographe flyback", matiere:"Carbone TPT", garantie:"2 ans internationale", stock:false, promo:false, isNew:true, best:false, desc:"Chronographe flyback façon cockpit de course, réservé aux collectionneurs les plus exigeants."},
+];
+
+let CART = []; // {productId, qty, size, color}
+let currentProductId = null;
+let selectedGenreFilter = null;
+let productGallery = {}; // productId -> [dataURL, dataURL, ...] — uploaded photos, session only
+
+function handlePhotoUpload(productId, files){
+  if(!files || !files.length) return;
+  if(!productGallery[productId]) productGallery[productId] = [];
+  let remaining = files.length;
+  Array.from(files).forEach(file=>{
+    if(!file.type.startsWith('image/')){ remaining--; return; }
+    const reader = new FileReader();
+    reader.onload = function(e){
+      productGallery[productId].push(e.target.result);
+      remaining--;
+      if(remaining <= 0){
+        showToast(files.length > 1 ? 'Photos ajoutées avec succès.' : 'Photo ajoutée avec succès.');
+        refreshAfterPhotoChange(productId);
+      }
+    };
+    reader.onerror = function(){
+      remaining--;
+      showToast("Une image n'a pas pu être chargée.");
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function refreshAfterPhotoChange(productId){
+  renderHomeGrids();
+  if(document.getElementById('view-boutique').classList.contains('active')) applyFilters();
+  if(document.getElementById('view-produit').classList.contains('active') && currentProductId===productId) renderProductDetail();
+}
+
+/* ============================================================
+   ICONS (reused)
+   ============================================================ */
+const ICONS = {
+  heart:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-9.5-9C1 7.8 2.6 4.5 6 4c2.1-.3 3.8.8 6 3 2.2-2.2 3.9-3.3 6-3 3.4.5 5 3.8 3.5 7-2.5 4.6-9.5 9-9.5 9z"/></svg>`,
+  cart:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h2l2.4 12.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 2-1.6L21 8H6"/></svg>`,
+  plus:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>`,
+  truck:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 22s8-4.5 8-11.8A8 8 0 0 0 4 10.2C4 17.5 12 22 12 22z"/><path d="M9 12l2 2 4-4"/></svg>`,
+  emptyCart:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 5h2l2.4 12.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>`,
+  check:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>`,
+  camera:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>`,
+};
+
+function fmt(n){ return n.toLocaleString('fr-FR').replace(/,/g,' ') + ' FCFA'; }
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+function goTo(view, opts={}){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+view).classList.add('active');
+  document.querySelectorAll('nav.primary a').forEach(a=>a.classList.remove('active'));
+  window.scrollTo({top:0, behavior:'instant' in window ? 'instant':'auto'});
+  closeMobileNav();
+  if(view==='boutique'){
+    if(opts.genre){ selectedGenreFilter = opts.genre; }
+    renderShop();
+  }
+  if(view==='produit' && opts.id){
+    currentProductId = opts.id;
+    renderProductDetail();
+  }
+  if(view==='panier'){ renderCart(); }
+}
+
+document.addEventListener('click', function(e){
+  const navEl = e.target.closest('[data-nav]');
+  if(navEl){
+    e.preventDefault();
+    const view = navEl.getAttribute('data-nav');
+    const genre = navEl.getAttribute('data-filter-genre');
+    goTo(view, genre? {genre}: {});
+  }
+  const soon = e.target.closest('[data-soon]');
+  if(soon){
+    e.preventDefault();
+    showToast('Cette page arrive bientôt — merci de votre patience !');
+  }
+});
+
+function closeMobileNav(){
+  document.getElementById('mobileNav').classList.remove('open');
+}
+document.getElementById('burgerBtn').addEventListener('click', ()=>{
+  document.getElementById('mobileNav').classList.toggle('open');
+});
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2800);
+}
+
+/* ============================================================
+   CART LOGIC
+   ============================================================ */
+function addToCart(productId, qty=1, opts={}){
+  const existing = CART.find(c=>c.productId===productId && c.size===opts.size && c.color===opts.color);
+  if(existing){ existing.qty += qty; }
+  else { CART.push({productId, qty, size: opts.size||'Standard', color: opts.color||'Défaut'}); }
+  updateCartBadge();
+  const p = PRODUCTS.find(p=>p.id===productId);
+  showToast(`${p.brand} ${p.name} ajouté au panier.`);
+}
+function updateCartBadge(){
+  const count = CART.reduce((s,c)=>s+c.qty,0);
+  document.getElementById('cartBadge').textContent = count;
+}
+function removeFromCart(idx){
+  CART.splice(idx,1);
+  updateCartBadge();
+  renderCart();
+}
+function changeQty(idx, delta){
+  CART[idx].qty = Math.max(1, CART[idx].qty + delta);
+  updateCartBadge();
+  renderCart();
+}
+
+/* ============================================================
+   RENDER: BRAND ROW (accueil)
+   ============================================================ */
+function renderBrandRow(){
+  const el = document.getElementById('brandRow');
+  el.innerHTML = BRANDS.map(b=>`
+    <div class="brand-card" data-brand="${b}">
+      <b>${b}</b><span>Collection</span>
+    </div>`).join('') + `
+    <div class="brand-card" data-genre="Homme"><b>Homme</b><span>Collection</span></div>
+    <div class="brand-card" data-genre="Femme"><b>Femme</b><span>Collection</span></div>
+    <div class="brand-card" data-style="Édition limitée"><b>Édition limitée</b><span>Collection</span></div>`;
+  el.querySelectorAll('.brand-card').forEach(card=>{
+    card.addEventListener('click', ()=>{
+      selectedGenreFilter = null;
+      goTo('boutique');
+      setTimeout(()=>{
+        if(card.dataset.brand){ document.querySelectorAll('.f-brand').forEach(cb=>{ if(cb.value===card.dataset.brand) cb.checked=true; }); }
+        if(card.dataset.genre){ document.querySelectorAll('.f-genre').forEach(cb=>{ if(cb.value===card.dataset.genre) cb.checked=true; }); }
+        if(card.dataset.style){ document.querySelectorAll('.f-style').forEach(cb=>{ if(cb.value===card.dataset.style) cb.checked=true; }); }
+        applyFilters();
+      },0);
+    });
+  });
+}
+
+/* ============================================================
+   RENDER: PRODUCT CARD
+   ============================================================ */
+function productCard(p){
+  const badge = p.promo ? `<div class="badge promo">Promo</div>` : (p.isNew ? `<div class="badge">Nouveau</div>` : '');
+  const gallery = productGallery[p.id];
+  const media = (gallery && gallery.length) ? `<img src="${gallery[0]}" alt="${p.brand} ${p.name}" style="width:100%; height:100%; object-fit:cover;">` : watchSVG(null, p.brand.slice(0,4).toUpperCase(), p.id);
+  return `
+  <div class="product-card" data-id="${p.id}">
+    <div class="product-media">
+      ${badge}
+      <button class="wish-btn" title="Ajouter aux favoris" onclick="event.stopPropagation(); this.classList.toggle('active'); showToast('Ajouté aux favoris.');">${ICONS.heart}</button>
+      <label class="photo-upload-btn" title="Ajouter une photo" onclick="event.stopPropagation();">
+        ${ICONS.camera}
+        <input type="file" accept="image/*" multiple onclick="event.stopPropagation();" onchange="event.stopPropagation(); handlePhotoUpload(${p.id}, this.files);">
+      </label>
+      ${media}
+    </div>
+    <div class="product-info">
+      <span class="brand-tag">${p.brand}</span>
+      <h3>${p.name}</h3>
+      <div class="desc-mini">${p.genre} · ${p.style} · ${p.taille}</div>
+      <div class="price-row">
+        <div>${p.oldPrice? `<span class="price-old">${fmt(p.oldPrice)}</span>`:''}<span class="price">${fmt(p.price)}</span></div>
+        <button class="add-mini" title="Ajouter au panier" onclick="event.stopPropagation(); addToCart(${p.id});">${ICONS.plus}</button>
+      </div>
+    </div>
+  </div>`;
+}
+document.addEventListener('click', function(e){
+  const card = e.target.closest('.product-card');
+  if(card){ goTo('produit', {id: parseInt(card.dataset.id)}); }
+});
+
+function renderHomeGrids(){
+  document.getElementById('bestSellers').innerHTML = PRODUCTS.filter(p=>p.best).slice(0,4).map(productCard).join('');
+  document.getElementById('newArrivals').innerHTML = PRODUCTS.filter(p=>p.isNew).slice(0,4).map(productCard).join('');
+  document.getElementById('promoProducts').innerHTML = PRODUCTS.filter(p=>p.promo).slice(0,4).map(productCard).join('');
+}
+
+/* ============================================================
+   RENDER: BOUTIQUE
+   ============================================================ */
+function renderBrandFilterList(){
+  const el = document.getElementById('brandFilterList');
+  el.innerHTML = BRANDS.map(b=>`<label class="filter-opt"><input type="checkbox" value="${b}" class="f-brand"> ${b}</label>`).join('');
+}
+
+function applyFilters(){
+  const genres = [...document.querySelectorAll('.f-genre:checked')].map(c=>c.value);
+  const brandsSel = [...document.querySelectorAll('.f-brand:checked')].map(c=>c.value);
+  const styles = [...document.querySelectorAll('.f-style:checked')].map(c=>c.value);
+  const maxPrice = parseInt(document.getElementById('priceRange').value);
+  const inStockOnly = document.getElementById('f-stock').checked;
+  const sort = document.getElementById('sortSelect').value;
+
+  let list = PRODUCTS.filter(p=>{
+    if(genres.length && !genres.includes(p.genre)) return false;
+    if(brandsSel.length && !brandsSel.includes(p.brand)) return false;
+    if(styles.length && !styles.includes(p.style)) return false;
+    if(p.price > maxPrice) return false;
+    if(inStockOnly && !p.stock) return false;
+    return true;
+  });
+
+  if(sort==='priceAsc') list.sort((a,b)=>a.price-b.price);
+  if(sort==='priceDesc') list.sort((a,b)=>b.price-a.price);
+  if(sort==='new') list.sort((a,b)=>b.isNew-a.isNew);
+
+  document.getElementById('shopGrid').innerHTML = list.length? list.map(productCard).join('') : `<p style="color:var(--gris-texte); padding:40px 0;">Aucune montre ne correspond à ces critères.</p>`;
+  document.getElementById('resultCount').textContent = `${list.length} montre${list.length>1?'s':''}`;
+}
+
+function renderShop(){
+  renderBrandFilterList();
+  document.querySelectorAll('.f-genre, .f-brand, .f-style, #f-stock').forEach(el=>el.checked=false);
+  document.getElementById('priceRange').value = 10000000;
+  document.getElementById('priceVal').textContent = '10 000 000';
+  if(selectedGenreFilter){
+    document.querySelectorAll('.f-genre').forEach(cb=>{ if(cb.value===selectedGenreFilter) cb.checked = true; });
+    selectedGenreFilter = null;
+  }
+  applyFilters();
+}
+document.getElementById('priceRange').addEventListener('input', function(){
+  document.getElementById('priceVal').textContent = parseInt(this.value).toLocaleString('fr-FR').replace(/,/g,' ');
+  applyFilters();
+});
+document.addEventListener('change', function(e){
+  if(e.target.matches('.f-genre, .f-brand, .f-style, #f-stock, #sortSelect')) applyFilters();
+});
+document.getElementById('resetFilters').addEventListener('click', renderShop);
+document.getElementById('mobileFilterBtn').addEventListener('click', ()=>{
+  document.getElementById('filtersPanel').classList.toggle('open');
+});
+
+/* ============================================================
+   RENDER: FICHE PRODUIT
+   ============================================================ */
+function renderProductDetail(){
+  const p = PRODUCTS.find(x=>x.id===currentProductId);
+  if(!p) return;
+  document.getElementById('pdHeroName').textContent = `${p.brand} ${p.name}`;
+  document.getElementById('pdBreadcrumb').textContent = p.name;
+
+  const similar = PRODUCTS.filter(x=>x.id!==p.id && (x.brand===p.brand || x.style===p.style)).slice(0,4);
+
+  document.getElementById('productDetailRoot').innerHTML = `
+    <div class="pd-gallery">
+      <div class="pd-main-media" id="pdMainMedia">${(productGallery[p.id] && productGallery[p.id].length) ? `<img src="${productGallery[p.id][0]}" alt="${p.brand} ${p.name}">` : watchSVG(null, p.brand.slice(0,4).toUpperCase(), p.id)}</div>
+      <div class="pd-thumbs">
+        ${(productGallery[p.id]||[]).map((src,i)=>`<div class="pd-thumb ${i===0?'active':''}" data-i="up${i}"><img src="${src}" alt="Photo ${i+1}"></div>`).join('')}
+        ${[0,1,2,3].map(i=>`<div class="pd-thumb ${(!productGallery[p.id] || !productGallery[p.id].length) && i===0?'active':''}" data-i="${i}">${watchSVG(BEZELS[(p.id+i)%BEZELS.length], p.brand.slice(0,4).toUpperCase(), p.id+i*97)}</div>`).join('')}
+        <label class="pd-thumb-upload" title="Ajouter une photo">
+          ${ICONS.camera}
+          <input type="file" accept="image/*" multiple onchange="handlePhotoUpload(${p.id}, this.files);">
+        </label>
+      </div>
+    </div>
+    <div class="pd-info">
+      <span class="brand-tag">${p.brand}</span>
+      <h1>${p.name}</h1>
+      <div class="pd-ref">Réf. ${p.ref}</div>
+      <div class="pd-price-row">
+        ${p.oldPrice? `<span class="price-old" style="font-size:16px;">${fmt(p.oldPrice)}</span>`:''}
+        <span class="pd-price">${fmt(p.price)}</span>
+      </div>
+      <p class="pd-desc">${p.desc}</p>
+
+      <div class="pd-specs">
+        <div class="pd-spec"><b>Mouvement</b><span>${p.mouvement}</span></div>
+        <div class="pd-spec"><b>Matière</b><span>${p.matiere}</span></div>
+        <div class="pd-spec"><b>Taille</b><span>${p.taille}</span></div>
+        <div class="pd-spec"><b>Couleur</b><span>${p.couleur}</span></div>
+        <div class="pd-spec"><b>Garantie</b><span>${p.garantie}</span></div>
+        <div class="pd-spec"><b>Genre</b><span>${p.genre}</span></div>
+      </div>
+
+      <div class="pd-availability">
+        <span class="dot-live" style="background:${p.stock?'#4CAF50':'#c0392b'}"></span>
+        <span style="color:${p.stock?'#4CAF50':'#c0392b'}">${p.stock? 'En stock — expédition sous 24h':'Rupture de stock — précommande possible'}</span>
+      </div>
+
+      <div class="pd-option-group">
+        <label>Bracelet</label>
+        <div class="swatches" id="pdSwatches">
+          <div class="swatch active" data-color="Noir" style="background:#0F0F0F; border:1px solid #444;"></div>
+          <div class="swatch" data-color="Or" style="background:#D4AF37;"></div>
+          <div class="swatch" data-color="Argent" style="background:#C7C7C7;"></div>
+        </div>
+      </div>
+      <div class="pd-option-group">
+        <label>Taille du bracelet</label>
+        <div class="size-opts" id="pdSizes">
+          <div class="size-opt active" data-size="S">S</div>
+          <div class="size-opt" data-size="M">M</div>
+          <div class="size-opt" data-size="L">L</div>
+        </div>
+      </div>
+      <div class="pd-option-group">
+        <label>Quantité</label>
+        <div class="qty-selector">
+          <button id="pdQtyMinus">−</button><span id="pdQtyVal">1</span><button id="pdQtyPlus">+</button>
+        </div>
+      </div>
+
+      <div class="pd-actions">
+        <button class="btn btn-or" id="pdAddCart">Ajouter au panier</button>
+        <button class="btn btn-outline" id="pdBuyNow">Acheter maintenant</button>
+      </div>
+      <div class="wish-line" onclick="showToast('Ajouté à vos favoris.')">${ICONS.heart} Ajouter aux favoris</div>
+
+      <div class="pd-notice">
+        ${ICONS.truck}
+        <p><b>Paiement à la livraison.</b> Vous payez uniquement lorsque votre commande vous est livrée. Vérifiez votre montre devant le livreur avant tout règlement.</p>
+      </div>
+
+      <div class="pd-tabs">
+        <div class="pd-tab active" data-tab="desc">Description</div>
+        <div class="pd-tab" data-tab="livraison">Livraison</div>
+        <div class="pd-tab" data-tab="avis">Avis (24)</div>
+      </div>
+      <div class="pd-tab-panel active" data-panel="desc">
+        <p>${p.desc} Chaque pièce Nova Watch CI est inspectée par notre atelier avant expédition, accompagnée de son écrin et de son certificat d'authenticité.</p>
+      </div>
+      <div class="pd-tab-panel" data-panel="livraison">
+        <p>Livraison à Abidjan sous 24 à 48h, et sous 3 à 5 jours dans les autres villes de Côte d'Ivoire. Un agent vous contacte par téléphone pour confirmer votre commande avant expédition. Le règlement s'effectue en espèces auprès du livreur, après vérification du produit.</p>
+      </div>
+      <div class="pd-tab-panel" data-panel="avis">
+        <p>★★★★★ — "Montre conforme aux photos, livrée rapidement à Marcory." — Client vérifié<br><br>★★★★★ — "Service impeccable, paiement à la livraison très rassurant." — Client vérifié</p>
+      </div>
+    </div>
+  `;
+
+  // thumb switching
+  document.querySelectorAll('.pd-thumb').forEach(t=>{
+    t.addEventListener('click', function(){
+      document.querySelectorAll('.pd-thumb').forEach(x=>x.classList.remove('active'));
+      this.classList.add('active');
+      document.getElementById('pdMainMedia').innerHTML = this.innerHTML;
+    });
+  });
+  // swatches
+  document.querySelectorAll('#pdSwatches .swatch').forEach(s=>{
+    s.addEventListener('click', function(){
+      document.querySelectorAll('#pdSwatches .swatch').forEach(x=>x.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+  document.querySelectorAll('#pdSizes .size-opt').forEach(s=>{
+    s.addEventListener('click', function(){
+      document.querySelectorAll('#pdSizes .size-opt').forEach(x=>x.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+  // qty
+  let qty = 1;
+  document.getElementById('pdQtyMinus').addEventListener('click', ()=>{ qty=Math.max(1,qty-1); document.getElementById('pdQtyVal').textContent=qty; });
+  document.getElementById('pdQtyPlus').addEventListener('click', ()=>{ qty+=1; document.getElementById('pdQtyVal').textContent=qty; });
+  // tabs
+  document.querySelectorAll('.pd-tab').forEach(t=>{
+    t.addEventListener('click', function(){
+      document.querySelectorAll('.pd-tab').forEach(x=>x.classList.remove('active'));
+      document.querySelectorAll('.pd-tab-panel').forEach(x=>x.classList.remove('active'));
+      this.classList.add('active');
+      document.querySelector(`.pd-tab-panel[data-panel="${this.dataset.tab}"]`).classList.add('active');
+    });
+  });
+  // add to cart / buy now
+  function getOpts(){
+    const size = document.querySelector('#pdSizes .size-opt.active').dataset.size;
+    const color = document.querySelector('#pdSwatches .swatch.active').dataset.color;
+    return {size, color};
+  }
+  document.getElementById('pdAddCart').addEventListener('click', ()=>{ addToCart(p.id, qty, getOpts()); });
+  document.getElementById('pdBuyNow').addEventListener('click', ()=>{ addToCart(p.id, qty, getOpts()); goTo('panier'); });
+
+  // similar products
+  const root = document.getElementById('productDetailRoot');
+  const similarBlock = document.createElement('div');
+  similarBlock.style.gridColumn = '1 / -1';
+  similarBlock.innerHTML = `
+    <h2 class="similar-title">Produits similaires</h2>
+    <div class="grid-products">${similar.map(productCard).join('')}</div>
+  `;
+  root.appendChild(similarBlock);
+}
+
+/* ============================================================
+   RENDER: CART
+   ============================================================ */
+function renderCart(){
+  const root = document.getElementById('cartRoot');
+  if(CART.length===0){
+    root.innerHTML = `
+      <div class="cart-empty">
+        ${ICONS.emptyCart}
+        <p>Votre panier est vide pour le moment.</p>
+        <button class="btn btn-or" data-nav="boutique">Découvrir la boutique</button>
+      </div>`;
+    return;
+  }
+  const items = CART.map((c,idx)=>{
+    const p = PRODUCTS.find(x=>x.id===c.productId);
+    return {c,p,idx};
+  });
+  const subtotal = items.reduce((s,{c,p})=>s + p.price*c.qty, 0);
+  const shipping = subtotal > 0 ? 15000 : 0;
+  const total = subtotal + shipping;
+
+  root.innerHTML = `
+    <div class="cart-layout">
+      <div>
+        <div class="livraison-banner" style="margin-top:0; margin-bottom:30px;">
+          ${ICONS.truck}<p>Vous payez uniquement lorsque votre commande vous est livrée.</p>
+        </div>
+        ${items.map(({c,p,idx})=>`
+          <div class="cart-item">
+            <div class="cart-item-media">${watchSVG(null, p.brand.slice(0,4).toUpperCase(), p.id)}</div>
+            <div class="cart-item-info">
+              <span class="brand-tag">${p.brand}</span>
+              <h4>${p.name}</h4>
+              <div class="meta">Taille ${c.size} · Bracelet ${c.color}</div>
+              <div class="qty-selector">
+                <button onclick="changeQty(${idx},-1)">−</button><span>${c.qty}</span><button onclick="changeQty(${idx},1)">+</button>
+              </div>
+            </div>
+            <div class="cart-item-right">
+              <div class="cart-item-price">${fmt(p.price*c.qty)}</div>
+              <span class="remove" onclick="removeFromCart(${idx})">Supprimer</span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="summary-box" id="summaryBox">
+        <h3>Récapitulatif</h3>
+        <div class="summary-row"><span>Sous-total</span><span>${fmt(subtotal)}</span></div>
+        <div class="summary-row"><span>Livraison</span><span>${fmt(shipping)}</span></div>
+        <div class="promo-input">
+          <input type="text" placeholder="Code promo">
+          <button onclick="showToast('Code promo non reconnu.')">Appliquer</button>
+        </div>
+        <div class="summary-row total"><span>Total à payer</span><b>${fmt(total)}</b></div>
+        <button class="btn btn-or btn-full" style="margin-top:22px;" id="checkoutBtn">Commander</button>
+        <div class="checkout-form" id="checkoutForm">
+          <p style="font-size:12.5px; color:var(--gris-texte); margin:18px 0 6px; line-height:1.6;">Renseignez vos informations de livraison. Aucun paiement ne vous sera demandé maintenant.</p>
+          <div class="form-row">
+            <div class="form-field"><label>Nom</label><input type="text" id="ck-nom" required></div>
+            <div class="form-field"><label>Prénom</label><input type="text" id="ck-prenom" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>Téléphone</label><input type="tel" id="ck-tel" required></div>
+            <div class="form-field"><label>Email (facultatif)</label><input type="email" id="ck-email"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>Commune</label><input type="text" id="ck-commune" required></div>
+            <div class="form-field"><label>Quartier</label><input type="text" id="ck-quartier" required></div>
+          </div>
+          <div class="form-field"><label>Adresse complète</label><input type="text" id="ck-adresse" required></div>
+          <div class="form-field"><label>Point de repère</label><input type="text" id="ck-repere"></div>
+          <div class="form-field"><label>Instructions de livraison</label><textarea id="ck-instructions"></textarea></div>
+          <button class="btn btn-or btn-full" id="confirmOrderBtn">Confirmer la commande</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('checkoutBtn').addEventListener('click', function(){
+    const form = document.getElementById('checkoutForm');
+    form.classList.add('open');
+    this.style.display='none';
+    form.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+  document.getElementById('confirmOrderBtn').addEventListener('click', function(){
+    const required = ['ck-nom','ck-prenom','ck-tel','ck-commune','ck-quartier','ck-adresse'];
+    for(const id of required){
+      if(!document.getElementById(id).value.trim()){
+        showToast('Merci de compléter tous les champs obligatoires.');
+        document.getElementById(id).focus();
+        return;
+      }
+    }
+    const orderNum = 'NWCI-' + Math.floor(100000 + Math.random()*899999);
+    document.getElementById('summaryBox').parentElement.parentElement.querySelector('.cart-layout').innerHTML = '';
+    document.getElementById('cartRoot').innerHTML = `
+      <div class="order-success">
+        ${ICONS.check}
+        <h2>Commande enregistrée !</h2>
+        <p>Merci pour votre confiance. Notre équipe va vous appeler très prochainement pour confirmer votre commande.</p>
+        <p><b>Rappel :</b> vous ne payez qu'à la réception de votre colis, après vérification.</p>
+        <div class="order-num">Commande N° ${orderNum}</div>
+        <div class="status-pill">En attente de confirmation</div>
+        <div style="margin-top:34px;"><button class="btn btn-outline" data-nav="boutique">Continuer mes achats</button></div>
+      </div>
+    `;
+    CART = [];
+    updateCartBadge();
+  });
+}
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+const FAQS = [
+  {q:"Dois-je payer avant de recevoir ma montre ?", a:"Non. Chez Nova Watch CI, vous ne payez qu'au moment de la livraison, après avoir vérifié votre montre devant le livreur."},
+  {q:"Quels sont les délais de livraison ?", a:"Environ 24 à 48h à Abidjan, et 3 à 5 jours ouvrés pour les autres villes de Côte d'Ivoire."},
+  {q:"Les montres sont-elles garanties authentiques ?", a:"Oui, chaque montre est certifiée et accompagnée d'une garantie internationale de 2 ans ainsi que de son certificat d'authenticité."},
+  {q:"Puis-je retourner une montre après achat ?", a:"Oui, sous certaines conditions détaillées dans notre politique de retour. Contactez notre service client pour être accompagné."},
+  {q:"Comment suivre ma commande ?", a:"Dès la confirmation de votre commande par notre équipe, vous recevez des notifications à chaque étape jusqu'à la livraison."},
+];
+function renderFAQ(){
+  document.getElementById('faqList').innerHTML = FAQS.map((f,i)=>`
+    <div class="faq-item">
+      <div class="faq-q">${f.q}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+      <div class="faq-a"><p>${f.a}</p></div>
+    </div>`).join('');
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    item.querySelector('.faq-q').addEventListener('click', ()=>{
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i=>{
+        i.classList.remove('open');
+        i.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!wasOpen){
+        item.classList.add('open');
+        const a = item.querySelector('.faq-a');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+renderBrandRow();
+renderHomeGrids();
+renderFAQ();
+updateCartBadge();
+</script>
+</body>
+</html>
